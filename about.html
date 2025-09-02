@@ -1,259 +1,171 @@
 <!DOCTYPE html>
 <html data-bs-theme="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
+    <meta name="keywords" content="VMM Virtual Medical Missions nonprofit telemed telemedicine volunteers founder" />
+    <title>About - Virtual Medical Missions</title>
+    <meta name="description" content="About Virtual Medical Missions, A non-profit medical organization focused on bringing telemedicine services to underprivileged areas" />
 
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
-  <meta name="keywords" content="VMM Virtual Medical Missions nonprofit telemed telemedicine " />
-  <title>About - Virtual Medical Missions</title>
-  <meta name="description" content="About Virtual Medical Missions, A non-profit medical organization focused on bringing telemedicine services to underprivileged areas" />
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Nunito&amp;display=swap" />
+    <link rel="stylesheet" href="assets/fonts/font-awesome.min.css" />
+    <link rel="stylesheet" href="assets/css/bs-theme-overrides.css" />
+    <link rel="stylesheet" href="assets/css/accordion-faq-list.css" />
+    <link rel="stylesheet" href="assets/css/Banner-Heading-Image-images.css" />
+    <link rel="stylesheet" href="assets/css/Footer-with-social-media-icons.css" />
+    <link rel="stylesheet" href="assets/css/Navbar-Right-Links-icons.css" />
+    <link rel="shortcut icon" href="assets/img/logo_bg.png" type="image/x-icon" />
 
-  <!-- Stylesheets -->
-  <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Nunito&amp;display=swap" />
-  <link rel="stylesheet" href="assets/fonts/font-awesome.min.css" />
-  <link rel="stylesheet" href="assets/css/bs-theme-overrides.css" />
-  <link rel="stylesheet" href="assets/css/accordion-faq-list.css" />
-  <link rel="stylesheet" href="assets/css/Banner-Heading-Image-images.css" />
-  <link rel="stylesheet" href="assets/css/Footer-with-social-media-icons.css" />
-  <link rel="stylesheet" href="assets/css/Navbar-Right-Links-icons.css" />
-  <link rel="shortcut icon" href="assets/img/logo_bg.png" type="image/x-icon" />
-
-  <style>
-    /* Global styles */
-    nav {
-      position: relative;
-      z-index: 1050;
-    }
-
-    body {
-      font-family: 'Nunito', sans-serif;
-      margin: 0;
-      padding: 0;
-      overflow-x: hidden;
-    }
-
-    h1, h2 {
-      font-weight: 700;
-      letter-spacing: 1px;
-    }
-
-    h2.text-uppercase {
-      font-size: 2rem;
-      color: #333;
-    }
-
-    p {
-      color: #555;
-      line-height: 1.6;
-    }
-
-    section {
-      padding-top: 50px;
-      padding-bottom: 50px;
-    }
-
-    #footerpad {
-      background-color: #333;
-      color: #ddd;
-      padding: 40px 0;
-    }
-
-    .profile-section {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 20px 0;
-    }
-
-    .profile-picture-container {
-      margin-bottom: 20px;
-    }
-
-    .profile-picture {
-      border-radius: 50%;
-      width: 150px;
-      height: 150px;
-      object-fit: cover;
-    }
-
-    .quote {
-      font-size: 1.2rem;
-      color: #555;
-      font-style: italic;
-      max-width: 800px;
-      margin: 0 auto;
-      width: 100%;
-    }
-
-    .two-column .col {
-      padding: 15px;
-    }
-
-    /* Media Queries for mobile */
-    @media (max-width: 768px) {
-      .profile-section {
-        flex-direction: column; /* Stack items vertically on small screens */
+    <style>
+      :root {
+        --vmm-dark: #222;
+        --vmm-muted: #6c757d;
+        --vmm-accent: #ffc107;
       }
 
-      .background-section {
-        padding: 60px 10px;
+      body { font-family: 'Nunito', sans-serif; color: #333; }
+      .section-pad { padding: 60px 0; }
+
+      /* Hero (banner) */
+      .hero {
+        position: relative;
+        min-height: 60vh;
+        background: url('media/VMM/kenyaTech.jpg') center/cover no-repeat;
+        display: flex; align-items: center; justify-content: center;
+        color: #fff; text-align: center;
       }
+      .hero::before { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,0.45); }
+      .hero > .container { position: relative; z-index: 1; }
 
-      .profile-picture {
-        width: 120px; /* Resize image for smaller screens */
-        height: 120px;
+      /* Headings */
+      .section-heading { font-weight: 800; letter-spacing: .5px; }
+      .section-subtitle { color: var(--vmm-muted); }
+
+      /* Founder/Profile */
+      .founder-photo { width: 180px; height: 180px; object-fit: cover; border-radius: 50%; box-shadow: 0 10px 24px rgba(0,0,0,0.12); border: 4px solid #fff; }
+      blockquote { font-size: 1.1rem; font-style: italic; color: #555; }
+      blockquote::before { content: "\201C"; font-size: 2.5rem; line-height: 0; vertical-align: -0.4em; color: var(--vmm-accent); margin-right: .25rem; }
+
+      /* Images */
+      .img-rounded { border-radius: 16px; }
+      .img-shadow { box-shadow: 0 12px 28px rgba(0,0,0,0.12); }
+
+      /* Volunteer cards */
+      .volunteer-card { border: 1px solid rgba(0,0,0,0.08); border-radius: 12px; overflow: hidden; transition: transform .18s ease, box-shadow .18s ease; background: #fff; }
+      .volunteer-card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(0,0,0,0.12); }
+      .volunteer-card img { width: 100%; height: 220px; object-fit: cover; }
+
+      /* Founder story (extended) */
+      .founder-image-large { max-width: 520px; width: 100%; height: auto; border-radius: 16px; object-fit: cover; }
+      .check-list { list-style: none; padding-left: 0; margin: 0; }
+      .check-list li { display: flex; align-items: flex-start; gap: .5rem; margin-bottom: .5rem; }
+      .check-list i { color: #28a745; margin-top: .2rem; }
+      .stat-card { background: #fff; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.08); padding: 16px; height: 100%; }
+      .stat-label { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--vmm-muted); margin-bottom: .25rem; }
+      .stat-value { font-weight: 800; color: var(--vmm-dark); }
+
+      /* Utilities */
+      @media (max-width: 768px) {
+        .section-pad { padding: 42px 0; }
+        .volunteer-card img { height: 180px; }
       }
+    </style>
 
-      h1 {
-        font-size: 2rem; /* Reduce the size of h1 on mobile */
-      }
+  </head>
 
-      h2 {
-        font-size: 1.5rem; /* Reduce the size of h2 on mobile */
-      }
+  <body>
+    <div id="headerdiv"></div>
 
-      .team-banner {
-        width: 100%;
-        max-width: 90%; /* Ensure images are responsive */
-      }
+    <!-- Hero / Banner -->
+    <header class="hero">
+      <div class="container">
+        <h1 class="display-5 fw-bold">About Virtual Medical Missions</h1>
+        <p class="lead mb-0">Information about transforming healthcare through innovation and compassion.</p>
+      </div>
+    </header>
 
-      .quote {
-        font-size: 1rem; /* Make the quote font smaller for mobile */
-      }
-
-      .container {
-        padding-left: 15px;
-        padding-right: 15px;
-      }
-    }
-
-    .background-section {
-      position: relative;
-      color: #fff;
-      padding: 80px 20px;
-      text-align: center;
-      display: flex;
-      justify-content: center;
-      flex-direction: column;
-      height: 100vh;
-      overflow: hidden; /* Prevent overflow */
-    }
-
-    .background-section::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: url('media/VMM/kenyaTech.jpg') no-repeat center center/cover;
-      filter: brightness(50%);
-      z-index: -1;
-    }
-
-    .d-flex {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-direction: column;
-    }
-
-    .d-flex p {
-      max-width: 500px;
-      margin-top: 20px; /* Adjust the space between the image and text */
-    }
-
-    /* For mobile view */
-    @media (max-width: 768px) {
-      .background-section {
-        padding: 60px 15px; /* Reduce padding for mobile */
-      }
-
-      .d-flex {
-        flex-direction: column;
-        text-align: center;
-      }
-    }
-
-  </style>
-
-  <!-- Bootstrap JS bundle -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
-  <link rel="shortcut icon" href="assets/img/logo_bg.png" type="image/x-icon" />
-</head>
-
-<body>  
-  <div id="headerdiv"></div>
-
-  <!-- Banner Section -->
-  <section class="background-section">
-    <h1 class="text-uppercase">About Virtual Medical Missions</h1>
-    <p class="text-white" id="header">Information about transforming healthcare through innovation and compassion.</p>
-  </section>
-
-  <!-- Vision and Mission Section -->
-  <section class="py-4 py-xl-5">
-    <div class="container text-center">
-      <div class="row">
-        <div class="col-md-6">
-          <h2>Vision</h2>
-          <p><em>We envision countries internationally, where all individuals in need, regardless of their background, are able to have equal access to quality healthcare. We seek to address the geographical barriers that stop rural and remote communities from getting the healthcare they need.</em></p>
+    <main>
+      <!-- Background Section (migrated from about.html) -->
+      <section id="background" class="section-pad">
+        <div class="container">
+          <div class="row g-4 align-items-center">
+            <div class="col-12 col-md-6">
+              <img src="media/VMM/kenyaNeonGlasses.jpg" alt="Community in Kenya" class="img-fluid img-rounded img-shadow" />
+            </div>
+            <div class="col-12 col-md-6">
+              <h2 class="section-heading mb-2">Background</h2>
+              <p>Established in November of 2021, the poor health services due to inadequate health workers and lack of medical supplies in Kwale County inspired us to begin our journey in paving the way for a healthier future.</p>
+              <p>Since then, our first clinic has begun operation in Godo, Kenya, as we partner with another non-profit that has built a primary school and church there prior to our clinic opening. By partnering with local community leaders in Godo, a small village inside the Kenyan border with Tanzania, we are able to see patients and increase their quality of life, with quality healthcare.</p>
+              <p class="mb-0">Starting with Godo, Kenya, we hope to expand our services to other villages in Kenya, and then to the world.</p>
+            </div>
+          </div>
         </div>
-        <div class="col-md-6">
-          <h2>Mission</h2>
-          <p><em>Our mission is to improve healthcare access and outcomes for underdeveloped countries by providing affordable high-quality telemedicine services. Our aim is to bridge the gap between patients and healthcare access, within these countries.</em></p>
+      </section>
+
+      <!-- Vision & Mission (migrated from about.html) -->
+      <section id="vision-mission" class="section-pad">
+        <div class="container">
+          <div class="row g-4 text-center text-md-start align-items-stretch">
+            <div class="col-md-6">
+              <h2 class="section-heading mb-2">Vision</h2>
+              <p class="mb-0"><em>We envision countries internationally, where all individuals in need, regardless of their background, are able to have equal access to quality healthcare. We seek to address the geographical barriers that stop rural and remote communities from getting the healthcare they need.</em></p>
+            </div>
+            <div class="col-md-6">
+              <h2 class="section-heading mb-2">Mission</h2>
+              <p class="mb-0"><em>Our mission is to improve healthcare access and outcomes for underdeveloped countries by providing affordable high-quality telemedicine services. Our aim is to bridge the gap between patients and healthcare access, within these countries.</em></p>
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <!-- Profile Section with Picture and Quote -->
-  <div class="profile-section single-column">
-    <div class="profile-picture-container">
-      <img src="assets/img/tiffany2.jpg" alt="Profile Picture" class="profile-picture">
-    </div>
+      <!-- Founder Story (expanded) -->
+      <section id="founder-story" class="section-pad">
+        <div class="container">
+          <div class="row g-4 align-items-start">
+            <div class="col-12 col-lg-5 text-center text-lg-start">
+              <img src="assets/img/tiffany2.jpg" alt="Founder &amp; CEO portrait" class="img-fluid founder-image-large img-shadow" />
+            </div>
+            <div class="col-12 col-lg-7">
+              <h2 class="section-heading mb-3">Founder Story</h2>
+              <p>
+                Guided by a commitment to compassion and innovation, our Founder &amp; CEO leads Virtual Medical Missions with a focus on expanding access to quality care through telemedicine. By connecting patients with trusted clinicians and prioritizing dignity and respect at every step, the founder champions practical, sustainable solutions that serve real community needs.
+              </p>
+              <p class="mb-3">
+                Working alongside local leaders and partner organizations, the approach emphasizes training, continuity of care, and scalable systems that improve outcomes. This model is designed to empower communities while bridging distances with secure, reliable technology.
+              </p>
+              <ul class="check-list mb-0">
+                <li><i class="fa fa-check-circle" aria-hidden="true"></i><span>Expanding access to clinicians and diagnostics through telemedicine</span></li>
+                <li><i class="fa fa-check-circle" aria-hidden="true"></i><span>Partnering with community leaders and organizations in Kenya</span></li>
+                <li><i class="fa fa-check-circle" aria-hidden="true"></i><span>Building sustainable, community-centered care models</span></li>
+                <li><i class="fa fa-check-circle" aria-hidden="true"></i><span>Upholding compassion, innovation, and partnership</span></li>
+              </ul>
 
-    <p class="quote">"At Virtual Medical Missions, our heart beats for the underserved communities of Kenya and beyond.
-      Through the power of telemedicine, we aim to bridge the gap in access to medical care, bringing hope, healing, and
-      a legacy of compassion to those who need it most." - CEO</p>
-  </div>
+              <blockquote class="mt-3">At Virtual Medical Missions, our heart beats for the underserved communities of Kenya and beyond. Through the power of telemedicine, we aim to bridge the gap in access to medical care, bringing hope, healing, and a legacy of compassion to those who need it most.</blockquote>
+            </div>
+          </div>
+?
+            </div>
+          </div>
+        </div>
+      </section>
 
-  <!-- Background Section -->
-  <section class="py-5">
-    <div class="container">
-      <h2 class="text-uppercase text-center">Background</h2>
-      <div class="d-flex align-items-center justify-content-center">
-        <img src="media/VMM/kenyaNeonGlasses.jpg" alt="Background" class="team-banner mr-4">
-        <p>Established in November of 2021, the poor health services due to inadequate health workers and lack of medical supplies in Kwale County inspired us to begin our journey in paving the way for a healthier future.
-          <br>
-          <br>
-          Since then, our first clinic has begun operation in Godo, Kenya, as we partner with another non-profit that has built a primary school and church there prior to our clinic opening. By partnering with local community leaders in Godo, a small village inside the Kenyan border with Tanzania, we are able to see patients and increase their quality of life, with quality healthcare.
-          
-          <br>
-          <br>
-          Starting with Godo, Kenya, we hope to expand our services to other villages in Kenya, and then to the world.
-        </p>
-      </div>
-    </div>
-  </section>
-  
+      <!-- Call to Action -->
+      <section id="cta" class="section-pad text-center">
+        <div class="container">
+          <h3 class="fw-bold mb-3">Join Our Mission</h3>
+          <p class="text-muted">Interested in volunteering or partnering with us? Reach out and help expand access to quality healthcare.</p>
+          <a href="mailto:info@virtualmedicalmissions.org" class="btn btn-warning text-white">Contact Us</a>
+        </div>
+      </section>
+    </main>
 
-  <!-- Collaboration Section -->
-  <section class="py-5">
-    <div class="container">
-      <h2 class="text-uppercase text-center">Collaboration</h2>
-      <div class="text-center">
-        <img src="media/VMM/kenyaCouple.jpg" alt="Team Collaboration" class="team-banner">
-        <img src="media/VMM/kenyaCouple2.jpg" alt="Team Collaboration" class="team-banner">
-        <p>VMM is proud to collaborate with eSTEM and Eastvale Innovators, combining the power of technology, innovation, and community-driven efforts to provide essential healthcare services to underserved communities around the world.</p>
-      </div>
-    </div>
-  </section>
+    <div id="footerdiv"></div>
 
-  <div id="footerdiv"></div>
-  <script src="loadHeader.js"></script>
-</body>
-
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
+    <script src="loadHeader.js"></script>
+  </body>
 </html>
