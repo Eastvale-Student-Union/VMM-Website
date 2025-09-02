@@ -1,180 +1,131 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Website</title>
+<style>
+  /* Minimal, clean footer + newsletter styles */
+  .footer-newsletter {
+    background: #fff;
+  }
+  .footer-newsletter h2 {
+    font-weight: 700;
+    margin-bottom: .5rem;
+  }
+  .footer-newsletter p {
+    color: #6c757d;
+    max-width: 820px;
+    margin: 0 auto 1.25rem auto;
+  }
+  .footer-newsletter .form-control {
+    border-radius: 999px;
+    border: 1px solid #dee2e6;
+    padding: .8rem 1rem;
+  }
+  .footer-newsletter .btn-cta {
+    border-radius: 999px;
+    padding: .8rem 1.25rem;
+    font-weight: 700;
+  }
+  #site-footer {
+    background: #fff;
+    border-top: 1px solid #eee;
+  }
+  #site-footer .social a {
+    color: #495057;
+    display: inline-flex;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid #e9ecef;
+    transition: all .2s ease;
+  }
+  #site-footer .social a:hover {
+    background: #f8f9fa;
+    transform: translateY(-1px);
+  }
+  #site-footer small,
+  #site-footer p {
+    color: #6c757d;
+    margin: 0;
+  }
+  /* Creator credit chips */
+  .credit-chips { gap: .5rem; }
+  .credit-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .4rem .6rem;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  }
+  .credit-chip img {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .credit-chip a {
+    color: #495057;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .credit-chip a:hover { text-decoration: underline; }
+</style>
 
-  <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
-  <link rel="stylesheet" href="assets/fonts/font-awesome.min.css" />
-  <link rel="stylesheet" href="assets/css/bs-theme-overrides.css" />
-  <link rel="stylesheet" href="assets/css/Navbar-Right-Links-icons.css" />
-  <link rel="stylesheet" href="assets/css/Footer-with-social-media-icons.css" />
-  <link rel="shortcut icon" href="assets/img/logo_bg.png" type="image/x-icon" />
-
-  <style>
-    body {
-      font-family: 'Nunito', sans-serif;
-    }
-    #footerpad {
-      background-color: #2c3e50;
-      color: #ecf0f1;
-      padding: 40px 0;
-      font-family: 'Roboto', sans-serif;
-    }
-    #footerpad .fa-stack {
-      font-size: 30px;
-      color: #3498db;
-      transition: transform 0.25s ease-in-out;
-    }
-    #footerpad .fa-stack:hover {
-      color: #2980b9;
-      transform: scale(1.05);
-    }
-    #footerpad .copyright {
-      margin-top: 20px;
-      font-size: 14px;
-    }
-    #footerpad p {
-      font-size: 14px;
-      margin: 5px 0;
-      color: white;
-    }
-    #footerpad a {
-      color: #ecf0f1;
-      text-decoration: none;
-      transition: color 0.3s ease;
-      font-size: 14px;
-      margin: 5px 0;
-    }
-    #footerpad a:hover {
-      color: #3498db;
-    }
-    .footer-social {
-      margin-top: 20px;
-    }
-    .footer-social .list-inline {
-      padding-left: 0;
-      list-style: none;
-      text-align: center;
-    }
-    .footer-social .list-inline-item {
-      margin-right: 15px;
-    }
-    .footer-creator {
-      margin-top: 30px;
-      font-size: 14px;
-      color: #bdc3c7;
-      text-align: center;
-    }
-    .news-submit {
-      border-radius: 12px;
-      background-color: #ff1a1a;
-      color: black;
-      padding: 8px 15px;
-      font-size: 16px;
-      border: none;
-      font-weight: bold;
-      transition: background-color 0.3s ease, transform 0.4s ease-in-out;
-      display: inline-block;
-      text-decoration: none;
-    }
-    .news-submit:hover {
-      background-color: #ff1a1a !important;
-      color: #ffffff !important;
-      transform: scale(1.05) !important;
-      border: none !important;
-    }
-    .news-submit:focus {
-      outline: none !important;
-      box-shadow: none !important;
-      border: none !important;
-    }
-    .email-input {
-      border-radius: 12px;
-      border: 2px solid black;
-      padding: 8px 14px;
-      width: 340px;
-      text-align: left;
-    }
-    .name-input {
-      border-radius: 12px;
-      border: 2px solid black;
-      padding: 8px 14px;
-      width: 140px;
-      text-align: left;
-    }
-  </style>
-</head>
-<body>
-  <br><br>
-  <section id="newsletter" class="container">
-    <h2 style="text-align: center;">Subscribe to our newsletter</h2>
-    <p style="text-align: center; width: 50%; margin: auto; padding: 8px;">
-      Our monthly send-out will update you on our work in Godo. We’ll share stories of patient recoveries and needs, inform you of what VMM is accomplishing, let you in on our future plans, and keep you in the loop of how your support is helping serve those in Kenya. Join the VMM mission and subscribe today!
+<section id="newsletter" class="footer-newsletter py-5">
+  <div class="container text-center">
+    <h2 class="mb-2">Subscribe to our newsletter</h2>
+    <p>
+      Monthly updates from Godo and beyond — stories of recovery, current needs, and how your support fuels care in underserved communities.
     </p>
-    <form
-      action="https://formspree.io/f/xrblroyk"
-      method="POST"
-      style="text-align: center;"
-    >
-      <input type="text" name="first_name" placeholder="First Name" class="name-input" required>
-      <input type="text" name="last_name" placeholder="Last Name" class="name-input" required>
-      <input type="email" name="email" placeholder="Email Address" class="email-input" required>
-      <input type="hidden" name="_subject" value="New Newsletter Subscription">
-      <input type="submit" value="Subscribe" class="news-submit">
-    </form>
-  </section>
-  <br><br>
-
-  <footer id="footerpad">
-    <div class="container">
-      <div class="row">
-        <div class="col-md-6 col-lg-8 mx-auto">
-          <div class="footer-social">
-            <ul class="list-inline">
-              <li class="list-inline-item">
-                <a href="https://www.instagram.com/vmmhealth/?igshid=ZWQyN2ExYTkwZQ==" target="_blank">
-                  <span class="fa-stack fa-lg">
-                    <i class="fa fa-circle fa-stack-2x"></i>
-                    <i class="fa fa-instagram fa-stack-1x fa-inverse"></i>
-                  </span>
-                </a>
-              </li>
-              <li class="list-inline-item">
-                <a href="https://www.linkedin.com/company/virtual-medical-missions/about/" target="_blank">
-                  <span class="fa-stack fa-lg">
-                    <i class="fa fa-circle fa-stack-2x"></i>
-                    <i class="fa fa-linkedin fa-stack-1x fa-inverse"></i>
-                  </span>
-                </a>
-              </li>
-            </ul>
-          </div>
-          <p class="copyright text-center">
-            Copyright ©2023-2025 Virtual Medical Missions
-          </p>
-          <p class="text-center"><span>All Rights Reserved</span></p>
-          <p class="text-center"><span>VMM is a registered 501(c)(3) nonprofit organization</span></p>
-          <p class="text-center"><span>All donations in the United States are tax deductible.</span></p>
-          <a href="https://www.flaticon.com/free-icons/diagnostic" title="diagnostic icons" target="_blank" class="d-block text-center">Medical Tools icons created by Flat Icons - Flaticon</a>
-        </div>
+    <form action="https://formspree.io/f/xrblroyk" method="POST" class="mt-3">
+      <div class="d-flex flex-column flex-sm-row justify-content-center align-items-stretch gap-2">
+        <input type="text" name="first_name" class="form-control" placeholder="First name" required>
+        <input type="text" name="last_name" class="form-control" placeholder="Last name" required>
+        <input type="email" name="email" class="form-control" placeholder="Email address" required>
+        <input type="hidden" name="_subject" value="New Newsletter Subscription">
+        <button type="submit" class="btn btn-warning btn-cta">Subscribe</button>
       </div>
-      <div class="footer-creator">
-        <p>Created by</p>
-        <a href="https://www.linkedin.com/in/brian-wang-professional" target="_blank">
-          <strong>Brian Wang</strong>
+    </form>
+  </div>
+</section>
+
+<footer id="site-footer" class="py-4">
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+      <div class="text-center text-md-start">
+        <small>© 2023–2025 Virtual Medical Missions</small><br>
+        <small>Registered 501(c)(3) nonprofit - 5032512 · US donations are tax-deductible</small>
+      </div>
+      <div class="social d-flex align-items-center gap-2 justify-content-center">
+        <a href="https://www.instagram.com/vmmhealth/?igshid=ZWQyN2ExYTkwZQ==" target="_blank" aria-label="Instagram">
+          <i class="fa fa-instagram"></i>
         </a>
-        <br>
-        <a href="https://www.linkedin.com/in/ethan-tran-24713a266" target="_blank">
-          <strong>Ethan Tran</strong>
+        <a href="https://www.linkedin.com/company/virtual-medical-missions/about/" target="_blank" aria-label="LinkedIn">
+          <i class="fa fa-linkedin"></i>
         </a>
       </div>
     </div>
-  </footer>
-
-  <script src="assets/bootstrap/js/bootstrap.min.js"></script>
-</body>
-</html>
+    <div class="text-center mt-3 credits">
+      <small class="d-block mb-2 text-muted">Website created by</small>
+      <div class="credit-chips d-flex flex-wrap justify-content-center">
+        <div class="credit-chip">
+          <img src="https://imgs.search.brave.com/JF-nKEO-GSSRzNUZE-QWoPhFxf0ebstJ-K5-Od-gKRs/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jZG5z/bTUtc3MxOC5zaGFy/cHNjaG9vbC5jb20v/VXNlckZpbGVzL1Nl/cnZlcnMvU2VydmVy/XzIxNTQ5My9JbWFn/ZS9Mb2dvcy9FbGVh/bm9yUm9vc2V2ZWx0/X01hc2NvdEhlYWQu/cG5n" alt="ERHS Eastvale Innovators">
+          <a href="https://roosevelt.cnusd.k12.ca.us/" target="_blank" rel="noopener">ERHS Eastvale Innovators</a>
+        </div>
+        <div class="credit-chip">
+          <img src="https://media.licdn.com/dms/image/v2/D5603AQHra_yOrDXRcQ/profile-displayphoto-shrink_400_400/B56ZaKxSsoGkAg-/0/1746084900134?e=1759968000&v=beta&t=j4J5f5zVp_EHF9XpACwuzsilXooI5OkH864XSAjRRsw" alt="Aryan Wadhera">
+          <a href="https://aryanwadhera.tech" target="_blank" rel="noopener">Aryan Wadhera</a>
+        </div>
+        <div class="credit-chip">
+          <img src="https://media.licdn.com/dms/image/v2/D4D03AQGnZoVn9ZP7_Q/profile-displayphoto-shrink_400_400/B4DZdGRtjyHwAk-/0/1749230738194?e=1759968000&v=beta&t=GXX-iu4msIGnf1FpxYXKoHyiXs8grO3nA_-eGeKJwRE" alt="Brian Wang">
+          <a href="https://www.linkedin.com/in/brian-wang-professional" target="_blank" rel="noopener">Brian Wang</a>
+        </div>
+        <div class="credit-chip">
+          <img src="https://media.licdn.com/dms/image/v2/D5603AQF0eX8F6YG_lA/profile-displayphoto-scale_400_400/B56ZiCJG1_G4Ag-/0/1754530082905?e=1759968000&v=beta&t=Y4Jmj2ALdOmewnz5wlai490Hks7uitQvBXz2wLjXeiY" alt="Ethan Tran">
+          <a href="https://www.linkedin.com/in/ethan-tran-24713a266" target="_blank" rel="noopener">Ethan Tran</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
